@@ -1,0 +1,284 @@
+:root {
+    --primary-color: #ff0000;
+    --background-color: #121212;
+    --text-color: #ffffff;
+    --secondary-text-color: #b0b0b0;
+}
+
+/* ---------------------------------------------------- */
+/* Efek Background (Pilih salah satu, hapus yang lainnya) */
+/* ---------------------------------------------------- */
+
+/* Opsi 1: Background Gradien Beranimasi */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    
+    background: linear-gradient(-45deg, #fbff00, #9e4f0d, #ff0000, #400f0f);
+    background-size: 400% 400%;
+    color: var(--text-color);
+    animation: gradientAnimation 15s ease-in-out infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Opsi 2: Background Partikel (Jika kamu menggunakan particles.js) */
+/*
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+*/
+
+/* ---------------------------------------------------- */
+/* Konten Utama */
+/* ---------------------------------------------------- */
+.container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Bagian Kiri: Gambar dengan Efek Gir --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rotateGear {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.left-side {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba( 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.profile-frame {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: rgb(226, 98, 0);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+}
+
+.gear-effect {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 15px solid rgba(209, 219, 10, 0.621);
+    box-sizing: border-box;
+    animation: rotateGear 20s linear infinite;
+    z-index: 1;
+    background: 
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(255, 255, 255, 0.1) 60%) 0 0,
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(255, 255, 255, 0.1) 60%) 10px 10px;
+    background-size: 20px 20px;
+}
+
+.image-container {
+    position: relative;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Bagian Kanan: Konten --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.right-side {
+    flex: 1.5;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--secondary-text-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+.hero-content {
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+.hero-content p {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin: 0 0 1rem 0;
+}
+
+.highlight {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.bio {
+    color: var(--secondary-text-color);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2rem;
+}
+
+.social-links {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: var(--secondary-text-color);
+    font-size: 1.5rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+.hire-me-btn {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.hire-me-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------------- */
+/* Responsif */
+/* ---------------------------------------------------- */
+@media (max-width: 960px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        padding: 2rem;
+        background-color: var(--background-color);
+    }
+
+    .left-side, .right-side {
+        flex: auto;
+        padding: 0;
+    }
+
+    .profile-frame {
+        width: 250px;
+        height: 250px;
+        margin-top: 2rem;
+    }
+
+    .gear-effect {
+        border-width: 10px;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+    
+    .bio {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .social-links, .hire-me-btn {
+        justify-content: center;
+        display: flex;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
